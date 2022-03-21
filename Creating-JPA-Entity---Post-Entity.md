@@ -3,11 +3,17 @@
 package net.javaguides.springboot.entities;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Entity
 @Table(name = "posts")
 public class Post {
@@ -25,7 +31,11 @@ public class Post {
     @Column(nullable = false)
     private String content;
     private String shortDescription;
-    private LocalDateTime createdOn = LocalDateTime.now();
+
+    @CreationTimestamp
+    private LocalDateTime createdOn;
+    
+    @UpdateTimestamp
     private LocalDateTime updatedOn;
     private Long viewCount = 0L;
 }

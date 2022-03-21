@@ -25,12 +25,6 @@
         </div>
     </div>
 </div>
-
-<footer class="footer">
-    <div class="container">
-        <p class="text-center">Java Guides &copy; 2022</p>
-    </div>
-</footer>
 </body>
 </html>
 ```

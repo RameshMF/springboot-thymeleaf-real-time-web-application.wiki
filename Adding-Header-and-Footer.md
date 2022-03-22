@@ -4,7 +4,7 @@ Paste header code just above container div:
 <nav class="navbar navbar-expand-sm bg-dark navbar-dark fixed-top">
     <div class="container-fluid">
         <div class="navbar-header">
-            <h2 class="navbar-brand">Spring Boot Thymeleaf Blog App</h2>
+            <a href="#" th:href="@{/}" class="navbar-brand">Spring Boot Thymeleaf Blog App</a>
             <button class="navbar-toggler"
                     type="button"
                     data-bs-toggle="collapse"
@@ -64,7 +64,7 @@ Paste footer code just after container div:
 <nav class="navbar navbar-expand-sm bg-dark navbar-dark fixed-top">
     <div class="container-fluid">
         <div class="navbar-header">
-            <h2 class="navbar-brand">Spring Boot Thymeleaf Blog App</h2>
+            <a href="#" th:href="@{/}" class="navbar-brand">Spring Boot Thymeleaf Blog App</a>
             <button class="navbar-toggler"
                     type="button"
                     data-bs-toggle="collapse"

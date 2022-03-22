@@ -13,7 +13,11 @@
 
 <div layout:fragment="content">
   <div class="post">
-    <h2 th:text="${post.title}">post title</h2> <hr />
+    <h2 th:text="${post.title}">post title</h2>
+    <div>
+      <strong th:text="${#temporals.format(post.createdOn,'dd MMMM yyyy')}">Date</strong>
+    </div>
+    <hr />
     <h4 th:text="${post.shortDescription}">post title</h4> <hr />
     <div class="post-short-desc" th:utext="${post.content}">post content</div>
   </div>

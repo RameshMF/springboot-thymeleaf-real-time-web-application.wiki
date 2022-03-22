@@ -48,15 +48,13 @@ public interface BlogService {
 ```
 # Implement Pagination logic in BlogServiceImpl.viewPosts
 ```java
-    @Override
+      @Override
     public PostsResponse findPosts(Integer pageNo) {
 
         Sort sort = Sort.by(Sort.Direction.DESC, "created_on");
-        int pageSize = 10;
-
         if(pageNo == null || pageNo < 1) pageNo = 1;
 
-        Pageable pageable = PageRequest.of(pageNo-1, pageSize, sort);
+        Pageable pageable = PageRequest.of(pageNo-1, PAGE_SIZE, sort);
 
         Page<Post> page = postRepository.findAll(pageable);
 
@@ -73,6 +71,62 @@ public interface BlogService {
         postsResponse.setHasPreviousPage(page.hasPrevious());
         return postsResponse;
     }
+```
+
+Complete code for BlogServiceImpl:
+```java
+package net.javaguides.springboot.services.impl;
+
+import net.javaguides.springboot.dto.PostsResponse;
+import net.javaguides.springboot.entities.Post;
+import net.javaguides.springboot.mappers.PostConverters;
+import net.javaguides.springboot.repositories.PostRepository;
+import net.javaguides.springboot.services.BlogService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+import java.util.stream.Collectors;
+
+@Service
+public class BlogServiceImpl implements BlogService {
+
+    private static final String CREATED_ON = "createdOn";
+    private static final Integer PAGE_SIZE = 10;
+
+    private PostRepository postRepository;
+
+    public BlogServiceImpl(PostRepository postRepository) {
+        this.postRepository = postRepository;
+    }
+
+    @Override
+    public PostsResponse findPosts(Integer pageNo) {
+
+        Sort sort = Sort.by(Sort.Direction.DESC, "created_on");
+        if(pageNo == null || pageNo < 1) pageNo = 1;
+
+        Pageable pageable = PageRequest.of(pageNo-1, PAGE_SIZE, sort);
+
+        Page<Post> page = postRepository.findAll(pageable);
+
+        PostsResponse postsResponse = new PostsResponse();
+        postsResponse.setPosts(page.getContent()
+                .stream()
+                .map(PostConverters::mapToPostDto)
+                .collect(Collectors.toList()));
+
+        postsResponse.setCurrentPageNo(page.getNumber() + 1);
+        postsResponse.setTotalPages(page.getTotalPages());
+        postsResponse.setTotalPosts(page.getNumberOfElements());
+        postsResponse.setHasNextPage(page.hasNext());
+        postsResponse.setHasPreviousPage(page.hasPrevious());
+        return postsResponse;
+    }
+}
+
 ```
 # Change the BlogController for Pagination support
 ```java

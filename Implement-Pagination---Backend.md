@@ -131,7 +131,7 @@ public class BlogServiceImpl implements BlogService {
 # Change the BlogController for Pagination support
 ```java
     @GetMapping({"","/page/{pageNo}"})
-    public String viewPosts(@PathVariable(value="page", required = false) Integer pageNo,
+    public String viewPosts(@PathVariable(value="pageNo", required = false) Integer pageNo,
                             Model model) {
         PostsResponse postsResponse = blogService.findPosts(pageNo);
         model.addAttribute("postsResponse",postsResponse);

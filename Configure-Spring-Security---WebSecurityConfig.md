@@ -38,8 +38,8 @@ public class WebSecurityConfig {
         http
                 .csrf().disable()
                 .authorizeRequests()
-                .antMatchers("/resources/**", "/webjars/**","/assets/**").permitAll()
-                .antMatchers("/", "/forgotPwd","/resetPwd").permitAll()
+                .antMatchers("/resources/**").permitAll()
+              //  .antMatchers("/", "/forgotPwd","/resetPwd").permitAll()
                 .antMatchers("/admin","/admin/**").hasRole("ADMIN")
                 .and()
                 .formLogin()
@@ -64,4 +64,5 @@ public class WebSecurityConfig {
                 .passwordEncoder(passwordEncoder());
     }
 }
+
 ```

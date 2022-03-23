@@ -13,3 +13,11 @@
 			<version>3.0.4.RELEASE</version>
 		</dependency>
 ```
+# Default Spring Security
+Access from browser:
+
+[http://localhost:8080/login](http://localhost:8080/login)
+
+Enter username: user
+
+Enter password: aa53c53c-20e7-474d-b601-7a32dd8d1d3e

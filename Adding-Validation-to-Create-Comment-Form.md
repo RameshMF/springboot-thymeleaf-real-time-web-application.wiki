@@ -42,10 +42,7 @@ public class CommentDto {
         Post postEntity = new Post();
         postEntity.setId(postObj.getId());
 
-        Comment comment = new Comment();
-        comment.setName(commentDto.getName());
-        comment.setEmail(commentDto.getEmail());
-        comment.setContent(commentDto.getContent());
+        Comment comment = CommentConverter.mapToComment(commentDto);
         comment.setPost(postEntity);
         commentService.createComment(comment);
         return "redirect:/post/"+postObj.getUrl();
@@ -53,7 +50,7 @@ public class CommentDto {
 ```
 # 3. Use BindingResult to Check Errors and Return to UI
 ```java
- @PostMapping("/{postUrl}/comments")
+    @PostMapping("/{postUrl}/comments")
     public String addComment(@PathVariable(value="postUrl") String postUrl,
                              @Valid @ModelAttribute("comment") CommentDto commentDto,
                              BindingResult result,
@@ -70,10 +67,7 @@ public class CommentDto {
         Post postEntity = new Post();
         postEntity.setId(postObj.getId());
 
-        Comment comment = new Comment();
-        comment.setName(commentDto.getName());
-        comment.setEmail(commentDto.getEmail());
-        comment.setContent(commentDto.getContent());
+        Comment comment = CommentConverter.mapToComment(commentDto);
         comment.setPost(postEntity);
         commentService.createComment(comment);
         return "redirect:/post/"+postObj.getUrl();

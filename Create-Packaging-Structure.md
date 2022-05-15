@@ -2,11 +2,12 @@
 Create below packages in our spring boot application:
 ```
 config
-controllers
-entities
-exceptions
-mappers
-repositories
-services
+controller
+entity
+exception
+mapper
+repository
+service
 utils
+security
 ```

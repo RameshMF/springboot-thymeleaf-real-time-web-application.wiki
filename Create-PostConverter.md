@@ -1,4 +1,5 @@
 # PostConverters
+We have entity and dto classes in place. Now, let's write a Mapper to convert entity to DTO and vice versa.
 ```java
 package net.javaguides.springboot.mappers;
 

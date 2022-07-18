@@ -13,6 +13,7 @@ create_post code is almost same as edit post
 ```
                     <input type="hidden" class="form-control" th:field="*{id}"/>
                     <input type="hidden" class="form-control" th:field="*{url}"/>
+                    <input type="hidden" class="form-control" th:field="*{createdOn}"/>
 ```
 # Complete code
 ```
@@ -38,6 +39,7 @@ create_post code is almost same as edit post
                 <form role="form" method="post" th:action="@{/admin/posts/{postId}(postId=${post.id})}" th:object="${post}">
                     <input type="hidden" class="form-control" th:field="*{id}"/>
                     <input type="hidden" class="form-control" th:field="*{url}"/>
+                    <input type="hidden" class="form-control" th:field="*{createdOn}"/>
                     <div class="mb-3">
                         <label for="title"	class="form-label">Title</label>
                         <input type="text"

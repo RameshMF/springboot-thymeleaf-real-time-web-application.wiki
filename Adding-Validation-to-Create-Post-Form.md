@@ -37,6 +37,44 @@ public class PostDto {
     private Long viewCount;
 }
 ```
+You can provide custom validation messages:
+```
+    @NotEmpty(message = "Post title should not be empty")
+    private String title;
+```
+Complete code:
+```
+package net.javaguides.springboot.dto;
+
+import jakarta.validation.constraints.NotEmpty;
+import lombok.*;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class PostDto {
+    private Long id;
+
+    @NotEmpty(message = "Post title should not be empty")
+    private String title;
+    private String url;
+
+    @NotEmpty(message = "Post content should not be empty")
+    private String content;
+
+    @NotEmpty(message = "Enter post description")
+    private String shortDescription;
+    private LocalDateTime createdOn;
+    private LocalDateTime updatedOn;
+    private Long viewCount;
+    private List<CommentDto> comments;
+}
+```
 
 # 2. Add @Valid Annotation
 ```
@@ -72,7 +110,7 @@ public class PostDto {
 # 4. Display error messages in the form input
 ```html
 
-                    <p th:if="${#fields.hasErrors('shortDescription')}"
+                    <p th:if="${#fields.hasErrors('shortDescription')}" class="text-danger"
                        th:errors="*{shortDescription}"></p>
 ```
 Complete code
@@ -107,7 +145,7 @@ Complete code
                            name="title"
                            th:field="*{title}"
                     />
-                    <p th:if="${#fields.hasErrors('title')}"
+                    <p th:if="${#fields.hasErrors('title')}" class="text-danger"
                        th:errors="*{title}">
                     </p>
                 </div>
@@ -122,7 +160,7 @@ Complete code
                             name="shortDescription"
                             th:field="*{shortDescription}">
 					</textarea>
-                    <p th:if="${#fields.hasErrors('shortDescription')}"
+                    <p th:if="${#fields.hasErrors('shortDescription')}" class="text-danger"
                        th:errors="*{shortDescription}"></p>
                 </div>
                 <div class="mb-3">
@@ -135,7 +173,7 @@ Complete code
                             name="content"
                             th:field="*{content}">
 					</textarea>
-                    <p th:if="${#fields.hasErrors('content')}"
+                    <p th:if="${#fields.hasErrors('content')}" class="text-danger"
                        th:errors="*{content}"></p>
                 </div>
                 <button type="submit" class="btn btn-primary">Submit</button>

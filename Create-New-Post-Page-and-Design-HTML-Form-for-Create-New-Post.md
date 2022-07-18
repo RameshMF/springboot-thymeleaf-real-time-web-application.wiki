@@ -1,4 +1,16 @@
-# Design HTML Form for Create Post
+# 1. Create an HTML file named create_post.html
+# 2. Add XML namespace for Thymeleaf at beginning of the document
+```
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+>
+```
+# 3. Add header fragment to this page
+```
+<div th:replace="admin/header :: header"></div>
+<br /><br />
+```
+# 4. Design HTML form
 ```html
 <form role="form" method="post" th:action="@{/admin/posts}" th:object="${post}">
 
@@ -38,28 +50,49 @@
                 <button type="submit" class="btn btn-primary">Submit</button>
             </form>
 ```
+Let's use th:action attribute to provide link to form using link expression:
+```
+th:action="@{/admin/posts}"
+```
+The th:action attribute replaces the HTML action attribute of a <form>. 
+
+Let's use th:object attribute to point to the model object that is sent from the Spring MVC controller.
+```
+th:object="${post}"
+```
+The th:object attribute is used to bind the fields of the form to an object.
+
+Let's use expression variable expression to access the model attributes. For example, to access post title:
+```
+th:field="*{title}"
+```
+The th:field attribute points to the field name of the model object.
+
 # Complete code
 ```html
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{admin/adminLayout}"
 >
 <head>
     <title>Spring Boot Thymeleaf Blog App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
 </head>
 <body>
-
-<div layout:fragment="content">
+<div th:replace="admin/header :: header"></div>
+<br /><br />
+<div>
     <div class="row col-md-8 offset-md-2">
-    <div class="card">
-        <div class="card-header">
-            <h2 class="text-center">Create Post </h2>
-        </div>
-        <div class="card-body">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-center">Create Post </h2>
+            </div>
+            <div class="card-body">
 
-            <form role="form" method="post" th:action="@{/admin/posts}" th:object="${post}">
+                <form role="form" method="post" th:action="@{/admin/posts}" th:object="${post}">
 
                 <div class="mb-3">
                     <label for="title"	class="form-label">Title</label>
@@ -96,11 +129,13 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Submit</button>
             </form>
-        </div></div>
+            </div>
+        </div>
     </div>
 </div>
-<br />
-<br />
+<br/>
+<br/>
 </body>
 </html>
+
 ```

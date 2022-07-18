@@ -1,5 +1,5 @@
 # Copy create_post.html file code
-create_post code is almost sab=me as edit post
+create_post code is almost same as edit post
 
 # Change Page Header
 ```

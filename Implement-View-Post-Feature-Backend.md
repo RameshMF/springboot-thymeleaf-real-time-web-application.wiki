@@ -1,22 +1,15 @@
 # Add view post button in Posts Page
 ```
-<a th:href="@{'/'+${post.url}}" target="_blank" class="btn btn-info">View</a>
+ <a class="btn btn-info" th:href="@{/admin/posts/{postUrl}/view(postUrl=${post.url})}">View</a>
 ```
 
 # Add viewPost handler method in AdminController
 ```
-    @GetMapping("/{postUrl}")
-    public String showPost(@PathVariable(value="postUrl") String postUrl,
-                           Model model,
-                           HttpServletRequest request,
-                           HttpServletResponse response) throws IOException {
+    @GetMapping("/admin/posts/{postUrl}/view")
+    public String viewPost(@PathVariable(value="postUrl") String postUrl,
+                           Model model) throws IOException {
         PostDto postObj = postService.findPostByUrl(postUrl);
-       // final PostsResponse postsResponse = postService.findPosts(10);
-      //  model.addAttribute("postsResponse",postsResponse);
         model.addAttribute("post", postObj);
-       // model.addAttribute("comment",new Comment());
-
-       // this.savePageView(request, postObj.get());
         return "admin/view_post";
     }
 ```
@@ -34,7 +27,7 @@ public interface PostService {
 
     PostDto findPostByUrl(String postUrl);
 }
-
+```
 ## PostServiceImpl
 ```java
     @Override

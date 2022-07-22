@@ -27,7 +27,9 @@ public interface PostService {
 public interface PostRepository extends JpaRepository<Post, Long> {
     Optional<Post> findByUrl(String url);
 
-    @Query("SELECT p FROM Post p WHERE LOWER(p.title) like ?1 or LOWER(p.content) like ?1")
+    @Query("SELECT p FROM Post p WHERE " +
+            "p.title LIKE CONCAT('%',:query,'%')" +
+            "Or p.shortDescription LIKE CONCAT('%',:query,'%')")
     List<Post> searchPosts(String query);
 }
 ```

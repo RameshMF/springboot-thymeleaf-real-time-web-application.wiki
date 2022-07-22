@@ -64,7 +64,7 @@ public class BlogController {
         this.blogService = blogService;
     }
 
-    @GetMapping({"","/page"})
+    @GetMapping({"/"})
     public String viewPosts(Model model) {
         List<PostDto> posts = blogService.findPosts();
         model.addAttribute("posts",posts);

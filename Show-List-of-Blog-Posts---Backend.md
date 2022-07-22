@@ -66,8 +66,8 @@ public class BlogController {
 
     @GetMapping({"/"})
     public String viewPosts(Model model) {
-        List<PostDto> posts = blogService.findPosts();
-        model.addAttribute("posts",posts);
+        List<PostDto> postsResponse = blogService.findPosts();
+        model.addAttribute("postsResponse",postsResponse);
         return viewsDir+"view_posts";
     }
 }

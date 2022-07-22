@@ -1,3 +1,15 @@
+# BlogController Change
+```java
+    @GetMapping("/post/{postUrl}")
+    public String showPost(@PathVariable(value="postUrl") String postUrl,
+                           Model model,
+                           HttpServletRequest request,
+                           HttpServletResponse response) throws IOException {
+        PostDto postObj = postService.findPostByUrl(postUrl);
+        model.addAttribute("post", postObj);
+        return "blog/view_post";
+    }
+```
 # Copy paste view_post.html from admin and change layout
 ```html
 <!DOCTYPE html>
